@@ -1,5 +1,9 @@
+# Enable Grafana for monitoring dashboards
 grafana:
   enabled: true
 
+# Enable Prometheus to collect Kubernetes metrics
 prometheus:
   enabled: true
+  prometheusSpec:
+    retention: 2d
