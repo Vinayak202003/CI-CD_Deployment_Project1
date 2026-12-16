@@ -159,14 +159,7 @@ Grafana was accessed through a temporary kubectl port-forward during the demonst
 8. Install the monitoring chart using the supplied values file and inspect Grafana dashboards.
 9. Delete cloud resources when finished to avoid unnecessary charges.
 
-## Screenshots
 
-Add your own screenshots in a `screenshots/` directory and link them here. Suggested evidence:
-- Jenkins successful pipeline stages
-- Docker Hub image tag
-- Kubernetes Pods and Service
-- Application running in the browser
-- Grafana Kubernetes dashboard
 
 ## Repository contents
 
@@ -174,6 +167,3 @@ Add your own screenshots in a `screenshots/` directory and link them here. Sugge
 - `Jenkinsfile` — CI/CD pipeline
 - `monitoring-values.yaml` — Helm values for the monitoring stack
 
-## Security and cost notes
-
-This is a learning project, not a production-ready reference architecture. Restrict inbound access to administrative ports, never commit secrets, use least-privilege IAM, and protect monitoring endpoints. EKS, EC2, load balancers, storage, and data transfer may incur charges; verify and remove resources that are no longer needed.
