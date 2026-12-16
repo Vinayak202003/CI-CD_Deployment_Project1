@@ -1,19 +1,17 @@
+
 pipeline {
     agent any
 
-    environment {
-        DOCKER_IMAGE = "vhvinayak/maven-web-app:v${BUILD_NUMBER}"
-    }
-
     stages {
-        stage('Checkout') {
+
+        stage('Git Checkout') {
             steps {
                 git branch: 'master',
                     url: 'https://github.com/Vinayak202003/maven-web-app.git'
             }
         }
 
-        stage('Build') {
+        stage('Maven Build') {
             steps {
                 sh 'mvn clean package'
             }
@@ -21,11 +19,11 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t $DOCKER_IMAGE .'
+                sh 'docker build -t vhvinayak/maven-web-app:latest .'
             }
         }
 
-        stage('Docker Push') {
+        stage('Docker Login and Push') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-credentials',
@@ -34,28 +32,26 @@ pipeline {
                 )]) {
                     sh '''
                         echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
-                        docker push "$DOCKER_IMAGE"
+                        docker push vhvinayak/maven-web-app:latest
                         docker logout
                     '''
                 }
             }
         }
 
-        stage('Deploy to EKS') {
+        stage('Deploy to Kubernetes') {
             steps {
                 sh '''
                     kubectl set image deployment/maven-web-app \
-                    maven-web-app=$DOCKER_IMAGE
+                    maven-web-app=vhvinayak/maven-web-app:latest
                 '''
             }
         }
 
         stage('Verify Deployment') {
             steps {
-                sh '''
-                    kubectl rollout status deployment/maven-web-app
-                    kubectl get pods
-                '''
+                sh 'kubectl rollout status deployment/maven-web-app'
+                sh 'kubectl get pods'
             }
         }
     }
